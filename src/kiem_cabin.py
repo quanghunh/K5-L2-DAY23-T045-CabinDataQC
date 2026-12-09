@@ -361,7 +361,29 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            pts = L["pose"].get(a["id"])
+            if not pts:
+                flag("oms", img, f"ann={a['id']}", "thieu_pose", "cao", "Bài 4", "person không có skeleton")
+                continue
+            tt = lambda p: (p["x"] != "" and p["occluded"] == "0" and p["outside"] == "0")
+            if any(p["occluded"] == "1" and p["outside"] == "1" for p in pts.values()):
+                flag("oms", img, f"ann={a['id']}", "pose_occ_out", "cao", "Bài 4", "điểm vừa occluded vừa outside")
+            ro = [k for k, p in pts.items() if tt(p)]
+            scope = next((p["scope"] for p in pts.values() if p["scope"]), "")
+            if len(ro) < NGUONG_POSE_VISIBLE and any(k in MOC_DAU for k in ro) and scope != "UNCERTAIN_SCOPE":
+                flag("oms", img, f"ann={a['id']}", "pose_thieu_scope", "cao", "Bài 4",
+                     f"chỉ {len(ro)}/17 điểm Visible, scope='{scope}'")
+            x = lambda k: float(pts[k]["x"]) if k in pts and tt(pts[k]) else None
+            for trai, phai in ((7, 6), (13, 12)):          # L (lẻ) phải nằm bên trái ảnh; KHÔNG kiểm cổ tay
+                if x(trai) is not None and x(phai) is not None and x(trai) >= x(phai):
+                    flag("oms", img, f"ann={a['id']}", "pose_dao_lr", "cao", "Bài 4",
+                         f"x({trai}) >= x({phai}): L/R đảo")
+                    break
 
 # =====================================================================
 # TUỲ CHỌN (+)
