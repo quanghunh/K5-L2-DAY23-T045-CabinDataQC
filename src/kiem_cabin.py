@@ -284,7 +284,32 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    for clip, fr in L["frames"].items():
+        loi = defaultdict(list)                           # quy_tac -> [frame]
+        for r in fr:
+            f = int(r["frame"]); rows = L["diem"].get((clip, f), [])
+            if not rows:
+                continue
+            dem = Counter(int(x["point_id"]) for x in rows)
+            if any(n > 1 for n in dem.values()):
+                loi["trung_point_id"].append(f)
+            co = {int(x["point_id"]) for x in rows}
+            if any(not (set(ps) & co) for ps in SKELETON.values()):
+                loi["thieu_skeleton"].append(f)
+            if any(x["occluded"] == "1" and x["outside"] == "1" for x in rows):
+                loi["occ_va_out"].append(f)
+            tb = lambda ids: statistics.mean(float(x["x"]) for x in rows
+                                             if x["x"] != "" and int(x["point_id"]) in ids) \
+                if any(x["x"] != "" and int(x["point_id"]) in ids for x in rows) else None
+            for trai, phai in ((range(14, 22), range(22, 30)), (range(0, 5), range(5, 10))):
+                a, b = tb(set(trai)), tb(set(phai))
+                if a is not None and b is not None and a >= b:   # trái/phải THEO ẢNH
+                    loi["dao_trai_phai"].append(f); break
+        chu = {"trung_point_id": "Point ID lặp trong group", "thieu_skeleton": "thiếu hẳn một skeleton",
+               "occ_va_out": "điểm vừa occluded vừa outside", "dao_trai_phai": "trái/phải bị đảo theo ảnh"}
+        for qt, fs in loi.items():
+            for a, b in gop_frame(fs):
+                flag("dms", clip, f"{a}-{b}", qt, "cao", "Bài 3", chu[qt])
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -293,7 +318,41 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    from PIL import Image, ImageDraw
+    import numpy as np
+    kt = {i["id"]: (i["width"], i["height"]) for i in L["coco"]["images"]}
+    ten = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        w, h = kt[img]
+        mat_na = []                                       # (ann, seat, part, ma trận bool)
+        for a in anns:
+            if ten[a["category_id"]] == "seatbelt" and a.get("segmentation"):
+                im = Image.new("L", (w, h), 0); d = ImageDraw.Draw(im)
+                for poly in a["segmentation"]:
+                    d.polygon([(poly[i], poly[i + 1]) for i in range(0, len(poly), 2)], fill=1)
+                at = a.get("attributes", {})
+                mat_na.append((a["id"], at.get("seat"), at.get("part"), np.array(im, dtype=bool)))
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            at = a.get("attributes", {})
+            cheo = [m for m in mat_na if m[1] == at.get("seat") and m[2] == "diagonal"]
+            if at.get("belt") == "fastened" and not cheo:
+                flag("oms", img, f"ann={a['id']}", "thieu_mat_na", "cao", "Bài 2",
+                     f"{at.get('seat')} belt=fastened nhưng thiếu mặt nạ diagonal")
+            for p in (10, 11):                            # cổ tay Visible nằm trong mặt nạ dây chéo
+                r = L["pose"].get(a["id"], {}).get(p)
+                if r and r["x"] != "" and r["occluded"] == "0" and r["outside"] == "0":
+                    x, y = int(float(r["x"])), int(float(r["y"]))
+                    for m in cheo:
+                        if 0 <= y < h and 0 <= x < w and m[3][y, x]:
+                            flag("oms", img, f"ann={m[0]};{a['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                                 f"cổ tay (điểm {p}) nằm trong mặt nạ dây chéo")
+        for i, x in enumerate(mat_na):                    # hai mặt nạ trùng > 30% mặt nạ nhỏ hơn
+            for y in mat_na[i + 1:]:
+                nho = min(x[3].sum(), y[3].sum())
+                if nho and (x[3] & y[3]).sum() / nho > 0.30:
+                    flag("oms", img, f"ann={x[0]};{y[0]}", "mat_na_trung", "cao", "Bài 2", "hai mặt nạ trùng > 30%")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
