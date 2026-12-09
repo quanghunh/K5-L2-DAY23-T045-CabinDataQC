@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day 23
 
-- MSSV: 2A2202603122
+- MSSV: 2A202603122
 - Họ và tên: Võ Khắc Xuân Nguyên
 - Tên nhóm: T045
 
