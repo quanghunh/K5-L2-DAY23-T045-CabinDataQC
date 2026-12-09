@@ -1,8 +1,8 @@
 # Báo cáo cá nhân · Day 23
 
-- MSSV: <Điền MSSV>
-- Họ và tên: <Điền họ và tên>
-- Tên nhóm: <Điền tên nhóm>
+- MSSV: 2A2202603122
+- Họ và tên: Võ Khắc Xuân Nguyên
+- Tên nhóm: T045
 
 ## Phần việc và bằng chứng
 
