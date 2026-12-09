@@ -50,3 +50,7 @@ oms,19,ann=131;132,mat_na_trung,cao,Bài 2,hai mặt nạ trùng > 30%
 oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,cổ tay (điểm 10) nằm trong mặt nạ dây chéo
 oms,33,ann=219,thieu_mat_na,cao,Bài 2,S5 belt=fastened nhưng thiếu mặt nạ diagonal
 oms,38,ann=246,thieu_mat_na,cao,Bài 2,S4 belt=fastened nhưng thiếu mặt nạ diagonal
+oms,23,ann=160,pose_dao_lr,cao,Bài 4,x(7) >= x(6): L/R đảo
+oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm vừa occluded vừa outside
+oms,28,ann=194,pose_thieu_scope,cao,Bài 4,"chỉ 5/17 điểm Visible, scope=''"
+oms,31,ann=206,thieu_pose,cao,Bài 4,person không có skeleton
