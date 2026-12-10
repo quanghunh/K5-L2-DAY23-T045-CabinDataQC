@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,3,,
+Synthetic & domain gap,Day 17–18,2,,
+Pipeline & active learning,Day 19,3,,
+Road elements & SVM,Day 20,2,,
+Gán nhãn DMS & OMS,Day 21–22,3,"Tôi viết todo7_bai4_pose (kiểm skeleton 17 điểm: thiếu pose, điểm vừa Occluded vừa Outside, dưới 6 điểm Visible mà thiếu UNCERTAIN_SCOPE, đảo L/R theo vị trí trên ảnh) và dùng xem.py xác nhận cờ OMS như ảnh 23 (pose_dao_lr) và ảnh 28 (pose_thieu_scope).","Mở 10 ảnh OMS không bị cờ trong CAB-B01 để kiểm lỗi script bỏ lọt, ghi kết quả vào Ô 4."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Tôi commit ket-qua/issue_list.csv (32 dòng, phân biệt loi_that và hop_le, ví dụ cab_2019.mp4 là cờ nhầm) và chạy lô luyện CAB-L01 đạt recall 26/26, precision 89,7%.","Mở 5 clip DMS trong issue list (I-025 đến I-032) bằng xem.py để xác nhận quyết định, rồi sửa quy tắc danh_tinh để không cờ nhầm chữ 'GPS tắt' và chạy lại trên CAB-L01."
