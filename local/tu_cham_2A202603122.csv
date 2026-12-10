@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã nắm quy trình lập kế hoạch thu thập theo yêu cầu bài toán và phân tích lỗi model, cần ôn lại cách rà soát license dataset công khai.","Ôn lại checklist kiểm tra nguồn và điều khoản sử dụng dataset trước buổi Day 24."
+Synthetic & domain gap,Day 17–18,2,"Hiểu nguyên tắc phân biệt dữ liệu synthetic và dữ liệu thật cũng như rủi ro domain gap khi đưa vào tập test.","Xem lại các tiêu chí đánh giá domain gap và quy tắc không đưa synthetic vào tập test."
+Pipeline & active learning,Day 19,2,"Nắm được luồng lặp thu thập - gán nhãn - huấn luyện - chọn mẫu ưu tiên bằng active learning.","Hệ thống hóa lại tiêu chí chọn mẫu khó để áp dụng khi lọc cờ QC."
+Road elements & SVM,Day 20,2,"Hiểu cách gán nhãn đối tượng giao thông và áp dụng phân loại cơ bản với SVM.","Ôn lại phần đánh giá precision/recall trên tập kiểm thử để đọc chỉ số QC nhanh hơn."
+Gán nhãn DMS & OMS,Day 21–22,3,"Áp dụng đúng quy tắc nhãn frame DMS (eye/mouth/gaze) và khoảng sự kiện tối thiểu để viết logic đối chiếu hai chiều ở TODO-3.","Mở video kiểm tra trực quan các ca cờ ear_vs_nhan như cab_1003 (154-171) để phân biệt lỗi nhãn hay lỗi landmark."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-3 và TODO-4 trong src/kiem_cabin.py đạt 100% recall phần việc phụ trách trên CAB-L01 và sinh 10 cờ DMS trên CAB-B01.","Ghép code với các thành viên làm TODO-1/2/5/6/7, rà soát issue_list.csv và chốt bản nộp cuối."
